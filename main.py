@@ -120,18 +120,18 @@ class R:
    SC.sort(reverse=True);bs,best=SC[0];M=[mv for _,mv in SC]
   return best
 def P(t):
- q,sd,qu=t.split();b=w=k=0
- for i,ch in enumerate(q):
+ q,sd,qu=t.split();b=w=k=0;i=0
+ for ch in q:
   if ch in'bB':b|=1<<i
   if ch in'wW':w|=1<<i
   if ch in'BW':k|=1<<i
+  i+=1
  return b,w,k,sd!='b',int(qu)
 def PO(url,bo):
  with u.urlopen(url,json.dumps(bo).encode())as r:return json.load(r)
 def main():
- e=os.getenv("MAKEFUN_ENV_URL")
- d=int(os.getenv("ENGINE_DEPTH",64));n=int(os.getenv("ENGINE_NODES",18000))
- while True:
+ e=os.getenv("MAKEFUN_ENV_URL");d=int(os.getenv("ENGINE_DEPTH",64));n=int(os.getenv("ENGINE_NODES",18000))
+ while 1:
   g=PO(e+"/game",{})
   if g["status"]=="done":break
   while g["status"]=="your_move":
