@@ -130,7 +130,7 @@ def PO(url,bo):
  with u.urlopen(url,json.dumps(bo).encode())as r:return json.load(r)
 def main():
  e=os.getenv("MAKEFUN_ENV_URL")
- d=int(os.getenv("ENGINE_DEPTH",64));n=int(os.getenv("ENGINE_NODES",20000))
+ d=int(os.getenv("ENGINE_DEPTH",64));n=int(os.getenv("ENGINE_NODES",19000))
  while True:
   g=PO(e+"/game",{})
   if g["status"]=="done":break
